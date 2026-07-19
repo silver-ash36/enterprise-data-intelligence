@@ -1,10 +1,10 @@
 import sys
 import os
-import pandas as pdpi 
+import pandas as pd
+from config import OUTPUT_FOLDER
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from config import OUTPUT_FOLDER
+base_path = os.path.dirname(__file__)
 from column_detector import detect_columns
 from cleaning_engine import clean_dataframe
 from quality_engine import evaluate_quality
@@ -21,9 +21,8 @@ def main():
     # ===============================
 
     file_name = "Dirty_10k_Data.xlsx"
-    base_path = r"C:\Users\sohrab\Desktop\New folder (2)"
+    base_path = os.path.dirname(__file__)
     input_file = os.path.join(base_path, file_name)
-
     if not os.path.exists(input_file):
         print("File not found!")
         return
